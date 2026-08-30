@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RoadPulse – Traffic Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Leaflet map library (CSS) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Our own stylesheet (must be named exactly style.css, same folder) -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-anim">
+  <div class="road-line l1"></div>
+  <div class="road-line l2"></div>
+  <div class="road-line l3"></div>
+  <div class="car c1">🚗</div>
+  <div class="car c2">🚙</div>
+  <div class="car c3">🚕</div>
+</div>
+
+<header>
+  <div>
+    <h1>RoadPulse<span> // </span>Traffic Intelligence</h1>
+    <p>
+      Detects traffic problems, explains <b>why</b> they happen,
+      and recommends <b>what to do</b>.
+    </p>
+  </div>
+
+  <div class="ticker">
+    <span class="dot"></span> Live · auto-updating
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- CONTROL PANEL -->
+  <div class="panel control-panel">
+    <h2>🎮 Report Traffic Problem</h2>
+
+    <label for="junctionSelect">Junction</label>
+    <select id="junctionSelect"></select>
+
+    <label>Report Type</label>
+    <div class="report-btns" id="issueButtons"></div>
+
+    <button id="submitBtn">🚨 Submit Report</button>
+    <button id="resetBtn">♻ Reset Demo</button>
+
+    <div class="rules-note">
+      <b>Explainable Rules Engine</b><br><br>
+
+      🔴 Accident / Road Blocked → Heavy<br>
+      🟡 Signal Delay → Moderate<br>
+      🟢 Clear → Normal<br><br>
+
+      Reports automatically fade after their
+      decay window.
+    </div>
+  </div>
+
+
+  <!-- CITY SUMMARY -->
+  <div class="panel summary-panel">
+    <h2>📊 City Traffic Overview</h2>
+
+    <div class="summary-grid">
+
+      <div class="summary-box heavy-box">
+        <span>🔴</span>
+        <strong id="heavyCount">0</strong>
+        <small>Heavy</small>
+      </div>
+
+      <div class="summary-box moderate-box">
+        <span>🟡</span>
+        <strong id="moderateCount">0</strong>
+        <small>Moderate</small>
+      </div>
+
+      <div class="summary-box normal-box">
+        <span>🟢</span>
+        <strong id="normalCount">0</strong>
+        <small>Normal</small>
+      </div>
+
+    </div>
+
+    <div class="city-status" id="cityStatus">
+      🟢 Traffic conditions are normal
+    </div>
+
+    <div class="recent-section">
+      <h3>🕒 Recent Reports</h3>
+      <div id="recentReports">
+        <div class="empty-report">
+          No reports yet
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- DASHBOARD -->
+  <div class="panel">
+    <h2>🚦 Junction Status</h2>
+    <div id="dashboard"></div>
+  </div>
+
+
+  <!-- MAP -->
+  <div class="panel map-panel">
+    <h2>🗺️ Live Traffic Map</h2>
+    <div id="map"></div>
+  </div>
+
+</div>
+
+
+<footer>
+  RoadPulse Prototype · Explainable Traffic Intelligence · HTML + CSS + JavaScript
+</footer>
+
+<!-- Leaflet map library (JS) -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Our own script (must be named exactly script.js, same folder) -->
+<script src="script.js"></script>
+</body>
+</html>
